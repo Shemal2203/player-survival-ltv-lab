@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Player Survival Analysis &amp; Uplift-Gated LTV Lab — Dr. Shemal Dave, PhD, PMP</title>
+  <meta
+    name="description"
+    content="Interactive Kaplan-Meier right-censored survival analysis, Cox Proportional Hazards estimator, Mantel-Cox log-rank testing, and 180-day Cash LTV uplift retention optimizer."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./index.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="suite-bar" aria-label="Dr.D Interactive Decision Suite">
+      <a class="suite-brand" href="https://shemal2203.github.io/">DR.D INTERACTIVE SUITE</a>
+      <div class="suite-links">
+        <a class="suite-link" href="https://shemal2203.github.io/nucleus-governed-mcp/">01 · Governed MCP</a>
+        <a class="suite-link" href="https://shemal2203.github.io/multisite-holtwinters-anomaly/">02 · Holt-Winters</a>
+        <a class="suite-link" href="https://shemal2203.github.io/taguchi-doe-optimizer/">03 · Taguchi DOE</a>
+        <a class="suite-link" href="https://shemal2203.github.io/capital-attribution-lab/">04 · Capital Attribution</a>
+        <a class="suite-link" href="https://shemal2203.github.io/igaming-economy-simulator/">05 · iGaming Economy</a>
+        <a class="suite-link is-current" href="https://shemal2203.github.io/player-survival-ltv-lab/" aria-current="page">06 · Survival &amp; LTV</a>
+      </div>
+    </nav>
+
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">DR.D INTELLIGENCE · SURVIVAL &amp; RETENTION ECONOMICS</p>
+        <h1>Player Survival Analysis &amp; Uplift-Gated LTV Lab</h1>
+        <p class="subtitle">
+          Compare Kaplan-Meier right-censored survival, Cox Proportional Hazards estimates, and Uplift-Gated Cash LTV targeting vs. Blanket Churn-Risk offers across 1,200 players over 180 days.
+        </p>
+      </div>
+      <nav class="header-links" aria-label="Primary links">
+        <a class="nav-link" href="https://github.com/Shemal2203/player-survival-ltv-lab" target="_blank" rel="noopener">GitHub Source</a>
+        <a class="nav-link" href="https://dr-danalytics.com/intelligence" target="_blank" rel="noopener">Dr.D Intelligence</a>
+        <a class="nav-link nav-link--accent" href="https://dr-danalytics.com/demo" target="_blank" rel="noopener">Nucleus Demo</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="control-strip" aria-label="Retention Economics Controls">
+        <div class="profile-bar">
+          <div class="profile-tabs" role="tablist" aria-label="Player Segment Filter">
+            <button type="button" class="profile-btn is-active" id="btn-seg-ALL" data-seg="ALL" role="tab" aria-selected="true">
+              All Cohorts <small>1,200</small>
+            </button>
+            <button type="button" class="profile-btn" id="btn-seg-VIP" data-seg="VIP High-Roller" role="tab" aria-selected="false">
+              VIP High-Roller <small>144</small>
+            </button>
+            <button type="button" class="profile-btn" id="btn-seg-Core" data-seg="Core Multi-Channel" role="tab" aria-selected="false">
+              Core Multi-Channel <small>408</small>
+            </button>
+            <button type="button" class="profile-btn" id="btn-seg-Casual" data-seg="Casual Weekend" role="tab" aria-selected="false">
+              Casual Weekend <small>456</small>
+            </button>
+            <button type="button" class="profile-btn" id="btn-seg-Bonus" data-seg="Bonus-Hunter Promo" role="tab" aria-selected="false">
+              Bonus-Hunter Promo <small>192</small>
+            </button>
+          </div>
+          <div class="action-group">
+            <button type="button" class="btn-secondary" id="reset-policy-btn">Reset Defaults</button>
+            <button type="button" class="btn-secondary" id="export-csv-btn">Export Policy CSV</button>
+          </div>
+        </div>
+
+        <div class="sliders-grid">
+          <div class="slider-control">
+            <div class="slider-head">
+              <label for="offer-cost-slider">Retention Offer Cost ($ / Player)</label>
+              <span class="slider-val" id="offer-cost-value">$25</span>
+            </div>
+            <input id="offer-cost-slider" type="range" min="10" max="75" step="5" value="25" />
+            <span class="slider-meta">Upfront promo / concierge cost per trigger</span>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-head">
+              <label for="hazard-red-slider">Intervention Hazard Reduction</label>
+              <span class="slider-val" id="hazard-red-value">30%</span>
+            </div>
+            <input id="hazard-red-slider" type="range" min="10" max="50" step="5" value="30" />
+            <span class="slider-meta">Max hazard drop among responsive players</span>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-head">
+              <label for="coverage-slider">Target Coverage Cap (% Base)</label>
+              <span class="slider-val" id="coverage-value">25% (300)</span>
+            </div>
+            <input id="coverage-slider" type="range" min="5" max="60" step="5" value="25" />
+            <span class="slider-meta" id="coverage-meta">Max 300 targeted players out of 1,200</span>
+          </div>
+
+          <div class="slider-control">
+            <div class="slider-head">
+              <label for="discount-slider">Annual Discount Rate (WACC)</label>
+              <span class="slider-val" id="discount-value">12%</span>
+            </div>
+            <input id="discount-slider" type="range" min="0" max="24" step="4" value="12" />
+            <span class="slider-meta">Discounts future 180-day Cash LTV cashflows</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="kpi-strip" aria-label="Survival and LTV KPIs">
+        <article class="kpi-card">
+          <div class="kpi-label">Dr.D Uplift Net LTV Gain</div>
+          <div class="kpi-value kpi-value--emerald" id="kpi-uplift-net">—</div>
+          <div class="kpi-sub" id="kpi-uplift-net-sub">—</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Retention Intervention ROI</div>
+          <div class="kpi-value kpi-value--gold" id="kpi-uplift-roi">—</div>
+          <div class="kpi-sub" id="kpi-uplift-roi-sub">—</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Cox PH Concordance (C-Index)</div>
+          <div class="kpi-value kpi-value--teal" id="kpi-cindex">—</div>
+          <div class="kpi-sub" id="kpi-cindex-sub">—</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Segment Median Survival</div>
+          <div class="kpi-value" id="kpi-median">—</div>
+          <div class="kpi-sub" id="kpi-median-sub">—</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">Budget Efficiency / Saved</div>
+          <div class="kpi-value" id="kpi-budget">—</div>
+          <div class="kpi-sub" id="kpi-budget-sub">—</div>
+        </article>
+      </section>
+
+      <section class="charts-grid" aria-label="Kaplan-Meier Survival and Uplift Frontier">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Kaplan-Meier Survival Curves (Day 0 &rarr; Day 180)</h2>
+              <p class="panel-sub">Stepwise product-limit survival with 95% Greenwood confidence bounds</p>
+            </div>
+          </div>
+          <div class="readout-bar" id="km-readout">
+            <span>Hover checkpoints (Day 0–180) to compare segment retention rates</span>
+            <span>—</span>
+          </div>
+          <div class="svg-wrap" id="km-svg-wrap"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="swatch" style="background: #e5b45b"></span>VIP High-Roller</span>
+            <span class="legend-item"><span class="swatch" style="background: #38d39f"></span>Core Multi-Channel</span>
+            <span class="legend-item"><span class="swatch" style="background: #22c1c3"></span>Casual Weekend</span>
+            <span class="legend-item"><span class="swatch" style="background: #f25f5c"></span>Bonus-Hunter Promo</span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">180d Net Incremental LTV vs. Coverage Frontier</h2>
+              <p class="panel-sub">Uplift-gated targeting avoids negative-NPV bonus-hunters targeted by risk scores</p>
+            </div>
+          </div>
+          <div class="readout-bar" id="frontier-readout">
+            <span>Hover coverage points (5%–60%) to compare Net LTV &amp; ROI</span>
+            <span>—</span>
+          </div>
+          <div class="svg-wrap" id="frontier-svg-wrap"></div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="swatch" style="background: #38d39f"></span>Dr.D Hazard-Uplift Policy</span>
+            <span class="legend-item"><span class="swatch" style="background: #f25f5c"></span>Blanket Top-Risk Churn Targeting</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="details-grid" aria-label="Cox Covariates, Segment Breakdown and Archetype Diagnosis">
+        <article class="panel stacked-tables">
+          <div>
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Cox Proportional Hazards Covariates (MLE Newton-Raphson)</h2>
+                <p class="panel-sub" id="cox-subtitle">5 standardized covariates · converges in 5 iterations on 849 churn events</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Covariate (1-SD)</th>
+                    <th class="num">Beta</th>
+                    <th class="num">Hazard Ratio</th>
+                    <th class="num">95% CI</th>
+                    <th class="num">Z-Score</th>
+                    <th>Direction</th>
+                  </tr>
+                </thead>
+                <tbody id="cox-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Segment Survival &amp; Targeted Retention Allocation</h2>
+                <p class="panel-sub">Click any segment row to filter the survival inspector</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Segment</th>
+                    <th class="num">Players</th>
+                    <th class="num">D30</th>
+                    <th class="num">D90</th>
+                    <th class="num">180d Base LTV</th>
+                    <th class="num">Uplift Picks</th>
+                    <th class="num">Uplift Net $</th>
+                  </tr>
+                </thead>
+                <tbody id="seg-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel diagnosis-box">
+          <div>
+            <h2 class="panel-title">Uplift Archetypes &amp; Executive Policy Verdict</h2>
+            <p class="panel-sub">Why high churn probability alone is a misleading trigger for free-play spend</p>
+          </div>
+          <h3 class="diagnosis-headline" id="policy-headline">—</h3>
+          <p class="diagnosis-text" id="policy-body">—</p>
+          <div class="diagnosis-facts" id="policy-facts"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>Zero-dependency Browser Engine · Replicates Kaplan-Meier, Cox PH &amp; 180d Discounted Uplift Policy live across 1,200 players</div>
+      <div class="footer-links">
+        <a href="https://github.com/Shemal2203/player-survival-ltv-lab" target="_blank" rel="noopener">Repository &amp; Tests (18/18)</a>
+        <a href="https://shemal2203.github.io/" target="_blank" rel="noopener">Suite Hub</a>
+        <a href="https://dr-danalytics.com/intelligence" target="_blank" rel="noopener">Dr.D Intelligence</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

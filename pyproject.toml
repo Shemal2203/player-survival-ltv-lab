@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "player-survival-ltv-lab"
+version = "1.0.0"
+description = "Kaplan-Meier survival analysis, Cox Proportional Hazards MLE, Mantel-Cox log-rank testing, and uplift-gated player LTV retention optimizer."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Shemal Dave, PhD, PMP", email = "shemal@dr-danalytics.com" }]
+dependencies = []
+
+[project.scripts]
+survival-ltv = "survival_ltv.ltv_policy:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
